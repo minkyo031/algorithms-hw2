@@ -1,35 +1,108 @@
-# Algorithms HW2 — URL Shortener
+최단 경로 탐색 알고리즘 비교 프로젝트
 
-Python standard library implementation of two hash tables and a URL shortening website.
+BFS · Dijkstra · A*
 
-## Quickstart
+1. 프로젝트 소개
 
-```bash
-make test
-make experiment
-make serve
-```
+이 프로젝트는 격자형 지도에서 시작점부터 목표점까지 이동하는 최단 경로 탐색 알고리즘을 비교하는 프로젝트입니다.
 
-Then visit http://localhost:8000 . Choose chaining or linear probing; submit an absolute HTTP(S) URL, follow its shortened link, or inspect the internal storage at `/table`.
+다음 세 가지 알고리즘을 구현하고 성능을 비교합니다.
 
-The two table variants are `HashTable` (separate chaining) and `LinearProbingHashTable` (linear probing). Both are based on Horner hashing and support `get_with_cost`. The project does not use `dict`, `set`, or built-in `hash()` in `src/`.
+BFS(너비 우선 탐색): 가까운 노드부터 순서대로 탐색합니다.
 
-## Experiments
+Dijkstra(다익스트라): 현재까지의 누적 이동 비용이 가장 작은 노드부터 탐색합니다.
 
-`make experiment` produces:
-- `experiments/results.csv`, `experiments/chaining.svg` (chaining at alpha 0.25–4)
-- `experiments/comparison.csv`, `experiments/comparison_success.svg`, `experiments/comparison_failure.svg` (two implementations at alpha 0.1–0.9)
+A*: 실제 이동 비용과 목표 지점까지의 예상 비용을 함께 고려하여 탐색합니다.
 
-The experiments use deterministic seed-generated URL keys, fixed M=4093, and 1,000 successful and 1,000 unsuccessful lookups per configuration. Measurements are reproducible. No external libraries.
+지도 크기, 장애물 비율, 이동 비용 조건을 변경하면서 각 알고리즘의 실행 시간과 탐색 노드 수, 경로 비용을 측정합니다.
 
-## Important limits
+2. 실행 환경
 
-- In-memory data is reset on restart.
-- Starting template was not directly cloned; this is a standalone implementation with matching named directories/commands. Transfer files into a repository created from the official template after reviewing it.
-- GitHub Issues, Copilot agent history, authentic human edits, feature branches, GitHub pushes, actual mobile testing, and personalized report details cannot be fabricated. Complete them in your own GitHub account and verify the final public URL.
-HW2 Verification
-- Tests: 13 passed (make test)
-- Experiments: completed (make experiment)
-- Web: URL shortening and /table verified
-- Report: 2-page PDF prepared
-   복사
+운영체제: Windows 10/11 권장
+
+프로그래밍 언어: Python 3.10 이상
+
+필요한 라이브러리: matplotlib, numpy, reportlab
+
+3. 프로젝트 다운로드
+
+GitHub 프로젝트 저장소에 접속합니다.
+
+초록색 Code 버튼을 클릭합니다.
+
+Download ZIP을 선택하여 프로젝트 파일을 다운로드합니다.
+
+다운로드한 ZIP 파일의 압축을 해제합니다.
+
+압축을 해제한 프로젝트 폴더를 엽니다.
+
+4. Python 설치 확인
+
+명령 프롬프트(CMD)를 실행한 뒤 다음 명령어를 입력합니다.
+
+python --version
+
+Python 버전이 표시되면 정상적으로 설치된 것입니다.
+
+Python이 설치되어 있지 않다면 Python 공식 홈페이지에서 Python 3.10 이상 버전을 설치합니다.
+
+5. 필요한 라이브러리 설치
+
+명령 프롬프트에서 프로젝트 폴더로 이동합니다.
+
+cd shortest_path_project
+
+이후 다음 명령어를 실행하여 필요한 라이브러리를 설치합니다.
+
+python -m pip install -r requirements.txt
+
+설치가 완료되면 알고리즘 실행을 위한 준비가 끝납니다.
+
+6. 알고리즘 정확성 테스트
+
+실험을 실행하기 전에 다음 명령어로 알고리즘이 정상적으로 작동하는지 확인할 수 있습니다.
+
+python src/test_algorithms.py
+
+정상적으로 실행되면 다음과 같은 결과가 출력됩니다.
+
+PASS: uniform BFS/Dijkstra/A* costs match
+PASS: weighted Dijkstra/A* costs match
+
+이는 동일 가중치 지도에서 세 알고리즘의 경로 비용이 일치하고, 가중치 지도에서 Dijkstra와 A*의 경로 비용이 일치하는지 확인하는 테스트입니다.
+
+7. 성능 비교 실험 실행
+
+다음 명령어를 입력하면 BFS, Dijkstra, A*의 성능 비교 실험이 실행됩니다.
+
+python src/benchmark.py --seed 20261213
+
+기본 실험 조건은 다음과 같습니다.
+
+지도 크기: 20×20, 50×50, 100×100, 200×200
+
+장애물 비율: 10%, 25%, 40%
+
+이동 비용: 동일 가중치(1), 무작위 가중치(1~9)
+
+지도 생성 개수: 조건별 20개
+
+반복 측정: 알고리즘별 지도당 5회
+
+난수 시드: 20261213
+
+실험이 완료되면 측정 결과가 results 폴더에 CSV 파일로 저장됩니다.
+
+※ 기본 설정으로 전체 실험을 실행하면 시간이 오래 걸릴 수 있습니다.
+
+8. 결과 분석 및 그래프 생성
+
+실험 결과를 분석하려면 다음 명령어를 실행합니다.
+
+python src/analyze.py
+
+그래프와 최종 보고서를 다시 생성하려면 다음 명령어를 실행합니다.
+
+python src/make_deliverables.py
+
+실행이 완료되면 figures 폴더에 그래프가 생성되고, 프로젝트 최상위 폴더에 PDF 보고서가 생성됩니다.
